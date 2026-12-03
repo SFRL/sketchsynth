@@ -3,8 +3,12 @@ import OSC from "osc-js";
 import { HighlightOff, InfoRounded } from "@material-ui/icons";
 import { Sketch, FeatureColours } from "./scripts/sketchClasses";
 import {analyseSketch,defaultSketchAnalysis} from "./scripts/analyseSketch";
+import { ExperimentSynth } from "./scripts/wavetableSynth";
 import "./css/controlpanel.css";
 
+type SketchAnalysis = typeof defaultSketchAnalysis;
+type featureType = keyof SketchAnalysis;
+const featureNames = Object.keys(defaultSketchAnalysis)
 
 const getOSCstatus = (statusID:number) => {
   switch(statusID) {
@@ -33,21 +37,33 @@ const getOSCstatus = (statusID:number) => {
   }
 }
 
-type SketchAnalysis = typeof defaultSketchAnalysis;
-type featureType = keyof SketchAnalysis;
-const featureNames = Object.keys(defaultSketchAnalysis)
+
+const mapToWebSynth = (analysis:SketchAnalysis,synth:ExperimentSynth) => {
+  if (analysis.length > 0) {
+    const x = Math.min(analysis.thin,0.999999);
+    const y = Math.min(analysis.noisy,0.999999);
+    synth.setParams(x,y);
+    synth.noteOn(41);
+  }
+  else {
+    synth.noteOff();
+  }
+}
+
+
 
 const getFeatureDisplay = (feature:featureType,analysis:SketchAnalysis) => {
   if (feature === "feature" || feature === "strokes" || feature === "length") return <span key={feature}>{feature}: {analysis[feature]}</span>
   else return <span key={feature}>{feature}: {`${analysis[feature].toFixed(3)}`}</span>
 }
 
-
-const ControlPanel = ({sketch, osc}:{sketch:Sketch,osc:OSC}) => {
+const ControlPanel = ({sketch, osc,toggleShowFeatures,synth}:{sketch:Sketch,osc:OSC,toggleShowFeatures:Function,synth:ExperimentSynth}) => {
   // Object storing latest analysis of sketch (feature extraction)
   const [analysis, setAnalysis] = useState<SketchAnalysis>(defaultSketchAnalysis);
   // Display GUI for control panel
   const [displayPanel, setDisplayPanel] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
   const processedImage = useRef<HTMLCanvasElement>(null);
   const processedSlice = useRef<HTMLCanvasElement>(null);
   
@@ -60,6 +76,8 @@ const ControlPanel = ({sketch, osc}:{sketch:Sketch,osc:OSC}) => {
       )
         .then((analysis) => {
           setAnalysis(analysis)
+
+          mapToWebSynth(analysis,synth);
           
           // Send data via Websocket OSC
           if (osc.status()===1) {
@@ -74,7 +92,10 @@ const ControlPanel = ({sketch, osc}:{sketch:Sketch,osc:OSC}) => {
       setTimeout(()=>{
         getPrediction();
       },100);
-  }, [sketch, analysis, osc, setAnalysis]);
+  }, [sketch, analysis, osc, setAnalysis, synth]);
+
+
+
 
 
   const content = displayPanel ? (
@@ -96,6 +117,8 @@ const ControlPanel = ({sketch, osc}:{sketch:Sketch,osc:OSC}) => {
 
       <div className="feature-display">
         {Object.keys(analysis).map((feature) => getFeatureDisplay(feature as featureType,analysis))}
+        <button onClick={()=>toggleShowFeatures()}>Toggle Features</button>
+        {/* <button onClick={()=>toggleSynth(synth,isPlaying,setIsPlaying)}>{isPlaying?"Stop":"Play"}</button> */}
         {getOSCstatus(osc.status())}
       </div>
       <div>
