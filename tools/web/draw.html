@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch feature labelling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a href="index.html">sketch tools</a> / <strong>draw &amp; label</strong></header>
+<main class="draw-layout">
+  <section>
+    <div class="stage">
+      <canvas id="pad"></canvas>
+      <div id="guide" class="guide"></div>
+    </div>
+    <div class="bar">
+      <span id="warn" class="badge" hidden>multiple strokes: single-stroke features preferred</span>
+      <span id="msg" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="side">
+    <div id="cats" class="cats"></div>
+    <div class="bar">
+      <button id="save" class="btn primary">Save <kbd>Enter</kbd></button>
+      <button id="undo" class="btn">Undo stroke <kbd>z</kbd></button>
+      <button id="clear" class="btn">Clear <kbd>Esc</kbd></button>
+    </div>
+    <label><input id="showGuide" type="checkbox" checked> show guide hint</label>
+
+    <h3>Saved: <span id="total">0</span></h3>
+    <div id="recent" class="recent"></div>
+
+    <div class="bar">
+      <button id="export" class="btn">Export ndjson</button>
+      <label class="btn">Import ndjson<input id="import" type="file" accept=".ndjson,.jsonl" hidden></label>
+      <button id="wipe" class="btn danger">Clear all</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="draw.js"></script>
+</body>
+</html>
