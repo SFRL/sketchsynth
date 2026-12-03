@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a href="index.html">sketch tools</a> / <strong>viewer</strong></header>
+<main>
+  <div id="drop" class="drop">
+    Drop <code>.ndjson</code>, <code>.json</code>, <code>.npz</code> or <code>.npy</code> files here, or
+    <label class="btn">choose files<input id="picker" type="file" multiple hidden accept=".ndjson,.jsonl,.json,.npz,.npy"></label>
+    <progress id="progress" hidden></progress>
+    <div id="status" class="muted"></div>
+  </div>
+
+  <div class="bar">
+    <label>max items per file <input id="limit" type="number" value="50000" min="1" step="1000"></label>
+    <label>class names (one-hot labels) <input id="classes" type="text" size="28" placeholder="Line,Curve,Acute,Obtuse"></label>
+    <label><input id="invert" type="checkbox" checked> invert images</label>
+  </div>
+  <ul id="notes" class="notes"></ul>
+
+  <div class="bar" id="filters" hidden>
+    <label>file <select id="fFile"></select></label>
+    <label>label <select id="fLabel"></select></label>
+    <label>strokes <select id="fStrokes"><option value="all">all</option><option value="1">1</option><option value="2">2+</option></select></label>
+    <button id="download" class="btn">download filtered ndjson</button>
+  </div>
+  <div id="summary" class="summary"></div>
+
+  <div class="bar" id="pager" hidden>
+    <button id="prev" class="btn">&larr;</button>
+    page <input id="page" type="number" min="1" value="1"> of <span id="pages">1</span>
+    <button id="next" class="btn">&rarr;</button>
+    <label>per page <input id="pageSize" type="number" min="10" max="1000" value="200"></label>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<dialog id="modal">
+  <button id="close" class="btn close">&times;</button>
+  <div class="modal-body">
+    <canvas id="big"></canvas>
+    <pre id="meta"></pre>
+  </div>
+</dialog>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

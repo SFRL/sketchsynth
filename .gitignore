@@ -25,3 +25,8 @@ yarn-error.log*
 # Preprocess stuff that is not currently needed
 preprocess_data.ipynb
 synth_metadata.csv
+
+# Python tools: virtualenv and (large) local datasets
+tools/.venv/
+tools/datasets/
+__pycache__/
