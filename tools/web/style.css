@@ -54,3 +54,32 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .recent { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; }
 .thumb.small { width: 76px; cursor: default; }
 .thumb .del { position: absolute; top: 0; right: 0; border: 0; background: transparent; color: var(--warn); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; }
+
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .2rem 1rem .8rem; margin: 1rem 0; }
+.panel h2 { font-size: 16px; margin: .7rem 0 .3rem; }
+.tbl { border-collapse: collapse; margin: .4rem 0; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: .15rem .5rem; text-align: right; }
+.tbl th, .tbl td:first-child { text-align: left; }
+.tbl input[type=text] { width: 12em; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.block { border: 1px solid #999; border-radius: 4px; padding: .3rem .6rem; min-width: 28em; cursor: pointer; }
+.block.fixed { cursor: default; background: #eee; }
+.block.auto { background: #f2f2f2; color: var(--muted); border-style: dashed; cursor: default; }
+.block.sel { outline: 2px solid var(--accent); }
+.block.bad { border-color: var(--warn); background: #fbe9dc; }
+.block .head { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+.block .head label { font-size: 12px; }
+.block input[type=number] { width: 4.5em; }
+.block .info { font-size: 12px; color: #555; }
+.block .btns { margin-left: auto; }
+.block .btns button { border: 0; background: transparent; cursor: pointer; font-size: 14px; }
+.err { color: var(--warn); font-size: 13px; }
+.charts { display: flex; flex-wrap: wrap; gap: 1rem; }
+.charts canvas { background: #fff; }
+.strip { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin: 2px 0; }
+.strip b { width: 8em; font-weight: 600; }
+.strip canvas { border: 1px solid var(--line); }
+.cm td { text-align: center; min-width: 3.5em; }
+.wrong { display: flex; flex-wrap: wrap; gap: 6px; }
+.wrong figure { margin: 0; text-align: center; font-size: 11px; }
+.wrong canvas { display: block; border: 1px solid var(--line); }

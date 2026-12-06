@@ -26,7 +26,9 @@ yarn-error.log*
 preprocess_data.ipynb
 synth_metadata.csv
 
-# Python tools: virtualenv and (large) local datasets
+# Python tools: virtualenv, and the raw Quick, Draw! files (120-355 MB each, over GitHub's
+# file size limit). Get those with tools/scripts/download_quickdraw.py.
 tools/.venv/
-tools/datasets/
+tools/datasets/quickdraw/full_raw_*.ndjson
+tools/datasets/quickdraw/*.part
 __pycache__/

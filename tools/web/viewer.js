@@ -79,6 +79,7 @@ function applyFilters() {
       sorted.map(([l, n]) => `${l || '(none)'} ${n.toLocaleString()}`).join(', ')
     : '';
   $('download').disabled = !filtered.some(it => it.drawing);
+  $('toTrain').disabled = !items.some(it => it.drawing);
   page = 1;
   render();
 }
@@ -147,5 +148,9 @@ $('page').onchange = () => { page = +$('page').value; render(); };
 $('prev').onclick = () => { page--; render(); };
 $('next').onclick = () => { page++; render(); };
 $('download').onclick = downloadFiltered;
+$('toTrain').onclick = async () => { // trainer (and TF.js) are loaded on demand
+  const { openTrainer } = await import('./train.js');
+  openTrainer(items.filter(it => it.drawing), labelOf, filtered.filter(it => it.drawing));
+};
 $('close').onclick = () => $('modal').close();
 $('modal').onclick = e => { if (e.target === $('modal')) $('modal').close(); };

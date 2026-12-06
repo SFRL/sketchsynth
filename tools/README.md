@@ -18,17 +18,22 @@ python3 -m venv tools/.venv
 tools/.venv/bin/pip install -r tools/requirements.txt
 ```
 
-Datasets are not in git. Put the Quick, Draw! **raw** files (`full_raw_<shape>.ndjson` for triangle, square, hexagon, octagon, zigzag, circle, squiggle, line) in `tools/datasets/quickdraw/`. Get them from the iCloud PhD folder (`Stage_2/Machine Learning Setup/datasets/QuickDraw_Shapes`) or from the public bucket: `https://storage.googleapis.com/quickdraw_dataset/full/raw/<shape>.ndjson`, renamed to `full_raw_<shape>.ndjson`.
+The generated feature dataset and the older study datasets are in git (see [datasets/README.md](datasets/README.md)). The raw Quick, Draw! files are too large for GitHub, so download them (about 1.9 GB, resumable) before running the segmenter:
+
+```sh
+python3 tools/scripts/download_quickdraw.py              # or --shapes circle line ...
+```
 
 ## Browser tools
 
 ```sh
-cd tools/web && python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000   # from the repo root, then open http://localhost:8000/tools/web/
 ```
 
-(The pages use ES modules, so `file://` will not work.)
+(The pages use ES modules, so `file://` will not work. Serving from the repo root lets the trainer load TF.js 3.14.0 from `node_modules`, with a CDN fallback.)
 
 - **Viewer** (`viewer.html`): drop in `.ndjson`, `.json`, `.npz` or `.npy` files to browse every sketch, with filters by file, label and stroke count. Large ndjson files are streamed, and loading stops at "max items per file". Numeric `.npz` files (e.g. the 28x28 CNN test sets) show as images. Stroke-3 `.npz` files contain pickled arrays and must be converted first (see below).
+- **Trainer** (button "Build training set" in the viewer): choose/merge labels into classes, split and rasterise the sketches exactly like the app's inference preprocessing (28x28 binary), edit the CNN layers, train with TF.js, evaluate on the test split (accuracy, per-class P/R/F1, confusion matrix), then download the model (`model.json` + weights, drop into `public/sketch_feature_classifier/`) or the dataset as `.npz`. `selftest.html` runs the whole pipeline on a few hundred sketches and reports JSON (title becomes `SELFTEST DONE` or `SELFTEST FAILED`).
 - **Draw** (`draw.html`): draw a feature, pick its category (keys 1-6), and save it with Enter. Drawings persist in localStorage. **Export** writes `handdrawn_features_<date>.ndjson` in the same format as the segmenter output, and **Import** merges earlier exports.
 
 ## Segmenting shapes into features

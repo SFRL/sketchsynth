@@ -33,6 +33,11 @@ function persist() {
 }
 function say(text) { $('msg').textContent = text; }
 
+// crypto.randomUUID only exists in secure contexts (https, localhost) and newer browsers;
+// fall back to a random hex id when the page is opened via a LAN IP or an older browser.
+const newId = () => crypto.randomUUID?.() ??
+  Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+
 // ---------- drawing canvas ----------
 
 const drawingOf = () => strokes.map(s => [s.xs, s.ys, s.ts]);
@@ -68,7 +73,8 @@ pad.addEventListener('pointerdown', e => {
 });
 pad.addEventListener('pointermove', e => {
   if (!live) return;
-  for (const ev of e.getCoalescedEvents?.() ?? [e]) addPoint(ev);
+  const events = e.getCoalescedEvents?.() ?? [];
+  for (const ev of events.length ? events : [e]) addPoint(ev);
   redraw();
 });
 const endStroke = () => {
@@ -87,7 +93,7 @@ function undo() { strokes.pop(); redraw(); }
 
 function save() {
   if (!strokes.length) return say('Nothing to save: draw something first.');
-  saved.push({ label: category, source: 'handdrawn', key_id: crypto.randomUUID(), drawing: drawingOf() });
+  saved.push({ label: category, source: 'handdrawn', key_id: newId(), drawing: drawingOf() });
   persist();
   clearPad();
   say(`Saved as "${category}".`);
@@ -155,7 +161,7 @@ async function importFile(file) {
   let added = 0, dup = 0;
   const r = await readNdjson(file.stream(), rec => {
     if (!isDrawing(rec.drawing)) throw new Error('no drawing');
-    const key_id = rec.key_id ?? crypto.randomUUID();
+    const key_id = rec.key_id ?? newId();
     if (have.has(key_id)) return void dup++;
     have.add(key_id);
     saved.push({ ...rec, label: rec.label ?? rec.word, key_id });

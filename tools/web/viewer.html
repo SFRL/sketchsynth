@@ -8,7 +8,7 @@
 </head>
 <body>
 <header class="top"><a href="index.html">sketch tools</a> / <strong>viewer</strong></header>
-<main>
+<main id="viewer">
   <div id="drop" class="drop">
     Drop <code>.ndjson</code>, <code>.json</code>, <code>.npz</code> or <code>.npy</code> files here, or
     <label class="btn">choose files<input id="picker" type="file" multiple hidden accept=".ndjson,.jsonl,.json,.npz,.npy"></label>
@@ -28,6 +28,7 @@
     <label>label <select id="fLabel"></select></label>
     <label>strokes <select id="fStrokes"><option value="all">all</option><option value="1">1</option><option value="2">2+</option></select></label>
     <button id="download" class="btn">download filtered ndjson</button>
+    <button id="toTrain" class="btn primary">Build training set &rarr;</button>
   </div>
   <div id="summary" class="summary"></div>
 
@@ -38,6 +39,77 @@
     <label>per page <input id="pageSize" type="number" min="10" max="1000" value="200"></label>
   </div>
   <div id="grid" class="grid"></div>
+</main>
+
+<main id="trainer" hidden>
+  <p><a href="#" id="back">&larr; back to viewer</a></p>
+  <p id="tTfMsg" class="muted"></p>
+
+  <section class="panel">
+    <h2>1. Dataset</h2>
+    <div class="bar">
+      <label>use <select id="tScope"></select></label>
+      <span class="muted">Labels sharing a class name are merged. Class order = order of the rows below.</span>
+    </div>
+    <table id="tLabels" class="tbl"></table>
+    <div id="tClasses" class="muted"></div>
+    <div class="bar">
+      <label>max per class <input id="tMax" type="number" min="1" placeholder="no cap"></label>
+      <label>split % train / val / test
+        <input id="tTr" type="number" min="0" max="100" value="80"> <input id="tVa" type="number" min="0" max="100" value="10"> <input id="tTe" type="number" min="0" max="100" value="10"></label>
+      <label>seed <input id="tSeed" type="number" value="0"></label>
+    </div>
+    <div class="bar">
+      <button id="tRaster" class="btn primary">Rasterise</button>
+      <progress id="tRasterProg" hidden></progress>
+      <span id="tRasterMsg" class="muted"></span>
+    </div>
+    <div id="tSummary"></div>
+    <div id="tSamples"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Model</h2>
+    <div class="bar">
+      <label>add <select id="tType"></select></label>
+      <button id="tAdd" class="btn">Add layer</button>
+      <span class="muted" id="tAddAt">(at the end; click a block to insert after it)</span>
+      <button id="tReset" class="btn">Reset to default</button>
+    </div>
+    <div id="tStack" class="stack"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Train</h2>
+    <div class="bar">
+      <label>epochs <input id="tEpochs" type="number" min="1" value="10"></label>
+      <label>batch size <input id="tBatch" type="number" min="1" value="64"></label>
+      <label>learning rate (Adam) <input id="tLr" type="number" min="0" step="any" value="0.001"></label>
+      <label>early stopping patience (val_loss) <input id="tPatience" type="number" min="1" placeholder="off"></label>
+      <label><input id="tShuffle" type="checkbox" checked> shuffle each epoch</label>
+    </div>
+    <div class="bar">
+      <button id="tTrain" class="btn primary" disabled>Train</button>
+      <button id="tStop" class="btn danger" disabled>Stop</button>
+      <progress id="tTrainProg" value="0" max="1"></progress>
+      <span id="tTrainMsg" class="muted">Rasterise a dataset first.</span>
+    </div>
+    <div class="charts"><canvas id="tLossChart"></canvas><canvas id="tAccChart"></canvas></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Evaluate (test split)</h2>
+    <div id="tEval" class="muted">Available after training.</div>
+  </section>
+
+  <section class="panel">
+    <h2>5. Export</h2>
+    <div class="bar">
+      <button id="tSaveModel" class="btn primary" disabled>Download model</button>
+      <button id="tSaveData" class="btn" disabled>Download dataset (.npz)</button>
+    </div>
+    <p class="muted">Saves <code>sketch_feature_classifier.json</code> + <code>.weights.bin</code>; rename the json to <code>model.json</code> (and keep the weights file name it references) when copying into <code>public/sketch_feature_classifier/</code>. The app currently hard-codes the class list <code>["Line","Curve","Acute","Obtuse"]</code> in <code>src/scripts/tensorflowModel.ts</code>; it must match the class order of the model (stored in the model's user metadata).</p>
+  </section>
 </main>
 
 <dialog id="modal">

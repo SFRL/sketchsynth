@@ -1,0 +1,96 @@
+{
+  "written": {
+    "acute": 20000,
+    "right": 10234,
+    "obtuse": 12502,
+    "narrow_curve": 5645,
+    "wide_curve": 15130,
+    "line": 2923
+  },
+  "per_shape": {
+    "triangle": {
+      "drawings": 5000,
+      "reject:wrong_corner_count": 1221,
+      "drawings_used": 2333,
+      "reject:multi_stroke": 1237,
+      "feature:acute": 5010,
+      "feature:right": 628,
+      "reject:not_closed": 206,
+      "feature:obtuse": 6,
+      "reject:too_few_points": 1
+    },
+    "square": {
+      "drawings": 5000,
+      "reject:wrong_corner_count": 1343,
+      "drawings_used": 2413,
+      "reject:multi_stroke": 1044,
+      "feature:right": 7266,
+      "feature:obtuse": 349,
+      "feature:acute": 258,
+      "reject:not_closed": 199,
+      "reject:too_few_points": 1,
+      "reject:corner_too_flat": 2
+    },
+    "hexagon": {
+      "drawings": 5000,
+      "reject:multi_stroke": 1543,
+      "drawings_used": 1125,
+      "feature:obtuse": 4511,
+      "feature:right": 868,
+      "reject:wrong_corner_count": 925,
+      "reject:not_closed": 1407,
+      "feature:acute": 60,
+      "reject:corner_too_flat": 30
+    },
+    "octagon": {
+      "drawings": 5000,
+      "reject:multi_stroke": 1960,
+      "drawings_used": 1204,
+      "feature:obtuse": 7346,
+      "reject:corner_too_flat": 226,
+      "reject:wrong_corner_count": 1141,
+      "reject:not_closed": 692,
+      "feature:right": 153,
+      "feature:acute": 38,
+      "reject:too_few_points": 3
+    },
+    "zigzag": {
+      "drawings": 5000,
+      "feature:acute": 18331,
+      "drawings_used": 4486,
+      "feature:obtuse": 290,
+      "reject:corner_too_flat": 184,
+      "feature:right": 1319,
+      "reject:multi_stroke": 467,
+      "reject:too_few_corners": 20
+    },
+    "circle": {
+      "drawings": 5000,
+      "reject:curve_ambiguous": 6650,
+      "feature:wide_curve": 10256,
+      "feature:narrow_curve": 4026,
+      "drawings_used": 3492,
+      "reject:circle_has_corner": 494,
+      "reject:multi_stroke": 414,
+      "reject:circle_not_closed": 453,
+      "reject:circle_turning": 137,
+      "reject:circle_aspect": 3,
+      "reject:too_few_points": 2
+    },
+    "squiggle": {
+      "drawings": 5000,
+      "reject:multi_stroke": 1102,
+      "drawings_used": 2627,
+      "feature:narrow_curve": 1619,
+      "reject:curve_ambiguous": 14122,
+      "feature:wide_curve": 4874
+    },
+    "line": {
+      "drawings": 5000,
+      "feature:line": 2923,
+      "drawings_used": 2923,
+      "reject:line_not_straight": 1540,
+      "reject:multi_stroke": 537
+    }
+  }
+}

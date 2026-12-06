@@ -12,8 +12,9 @@
   <ul class="links">
     <li><a href="viewer.html">Viewer</a> inspect sketch datasets (ndjson, json, npz/npy), filter and browse them.</li>
     <li><a href="draw.html">Draw &amp; label</a> draw single-stroke features (angles, curves, lines) and export them as ndjson.</li>
+    <li><a href="viewer.html">Trainer</a> open a dataset in the viewer, then "Build training set" to train and export the feature CNN. <a href="selftest.html">Self-test</a></li>
   </ul>
-  <p class="muted">Serve this folder with <code>python3 -m http.server</code> and open <code>http://localhost:8000</code> (ES modules need http, not file://, in most browsers).</p>
+  <p class="muted">From the repo root run <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000/tools/web/</code> (ES modules need http, not file://; the trainer loads TF.js from the repo's <code>node_modules</code>).</p>
 </main>
 </body>
 </html>

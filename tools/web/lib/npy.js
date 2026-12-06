@@ -27,6 +27,17 @@ export function parseNpy(u8) {
   const shape = shapeStr.split(',').map(s => s.trim()).filter(Boolean).map(Number);
 
   if (descr.includes('O')) throw new PickledError(PICKLE_MSG);
+  const unicode = /^<U(\d+)$/.exec(descr); // UTF-32LE strings -> array of JS strings
+  if (unicode) {
+    const width = +unicode[1], n = shape.reduce((a, b) => a * b, 1);
+    const dv = new DataView(u8.buffer, u8.byteOffset + start, n * width * 4);
+    const data = Array.from({ length: n }, (_, i) => {
+      let s = '';
+      for (let j = 0; j < width; j++) { const cp = dv.getUint32((i * width + j) * 4, true); if (cp) s += String.fromCodePoint(cp); }
+      return s;
+    });
+    return { descr, shape, fortran, data };
+  }
   const Type = TYPES[descr.replace('=', '<')];
   if (!Type) throw new Error(`Unsupported dtype '${descr}'`);
 
